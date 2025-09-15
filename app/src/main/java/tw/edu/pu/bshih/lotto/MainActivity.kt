@@ -4,15 +4,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import tw.edu.pu.bshih.lotto.ui.theme.LottoTheme
 
 class MainActivity : ComponentActivity() {
@@ -22,9 +22,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             LottoTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Play(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    Play(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -35,20 +33,24 @@ class MainActivity : ComponentActivity() {
 fun Play(modifier: Modifier = Modifier) {
     var lucky = (1 .. 100).random()
 
-    Column(modifier=modifier) {
-        Text(
-            text = "random number: $lucky",
-        )
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center // Centers content horizontally and vertically
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "random number: $lucky",
+            )
 
-        Button(
-            onClick = { lucky = (1 .. 100).random() }
-        ) {
-            Text("重新產生樂透碼")
+            Spacer(modifier = Modifier.height(16.dp)) // Adds some space between the text and button
+
+            Button(
+                onClick = { lucky = (1 .. 100).random() }
+            ) {
+                Text("Generate New Lotto Number")
+            }
         }
     }
-
-
-
 }
 
 @Preview(showBackground = true)
